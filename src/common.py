@@ -1,4 +1,5 @@
 """API 호출·저장 공통 함수."""
+from __future__ import annotations
 import sys
 import time
 from pathlib import Path

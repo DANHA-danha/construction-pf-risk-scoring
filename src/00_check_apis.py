@@ -55,12 +55,12 @@ def ecos():
 
 
 def kosis():
-    if not config.KOSIS_UNSOLD_URL:
-        print("  (KOSIS_UNSOLD_URL 비어 있음 → README의 KOSIS 설정 참고)")
-        return
-    res = get(config.KOSIS_UNSOLD_URL)
+    res = get("https://kosis.kr/openapi/statisticsSearch.do",
+              {"method": "getList", "apiKey": config.KOSIS_KEY, "searchNm": "미분양",
+               "format": "json", "jsonVD": "Y", "resultCount": 5})
     if isinstance(res, list):
-        print(f"  {len(res):,}행. 첫 행: {res[0]}")
+        for r in res:
+            print(f"    {r.get('ORG_ID')} / {r.get('TBL_ID')} / {r.get('TBL_NM')}")
     else:
         print(f"  응답: {res}")
 

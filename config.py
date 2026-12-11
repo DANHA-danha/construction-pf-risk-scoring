@@ -19,7 +19,7 @@ for p in (RAW, INTERIM, PROCESSED):
 DART_KEY = os.getenv("DART_API_KEY", "")
 DATA_GO_KR_KEY = os.getenv("DATA_GO_KR_KEY", "")   # 공공데이터포털 '디코딩' 키
 ECOS_KEY = os.getenv("ECOS_API_KEY", "")
-KOSIS_UNSOLD_URL = os.getenv("KOSIS_UNSOLD_URL", "")  # KOSIS에서 생성한 URL 통째로
+KOSIS_KEY = os.getenv("KOSIS_API_KEY", "")
 
 # ── 분석 기간 ───────────────────────────────────────
 START_YEAR = 2018
